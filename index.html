@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#802440">
+<meta name="description" content="转动深圳大学粤海校区的 3D 地图，点选地标进入第一人称。也可以沿着西门、天人广场、图书馆和文山湖慢慢走。非官方互动模型。">
+<title>荔园漫游 · 深圳大学粤海校区 3D 地图</title>
+<meta property="og:title" content="荔园漫游 · 深圳大学粤海校区 3D 地图">
+<meta property="og:description" content="这张深大地图，可以走进去。从西门出发，沿着树荫走到文山湖。">
+<meta property="og:image" content="https://hanghao1111222.github.io/szu-yuehai/media/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<body>
+<noscript><style>#load{display:none!important}header,aside,#tags,#card,#map,#hint,#view{display:none!important}</style><a href="media/overview.jpg">查看校园全景图</a>　请使用允许 JavaScript 并支持 WebGL 的浏览器打开校园地图。</noscript>
+<canvas id="view" tabindex="0" aria-label="深圳大学粤海校区三维校园"></canvas>
+<div id="tags"></div>
+<header>
+ <div class="glass logo"><svg viewBox="0 0 40 40" width="40" height="40"><rect width="40" height="40" rx="12" fill="#8a2548"/><path d="M7 30h26M9 27h22M12 26V12l8-4 8 4v14M12 14l8 3 8-3M20 17v9M16 16v10M24 16v10" fill="none" stroke="#fff7ec" stroke-width="1.7" stroke-linejoin="round"/></svg><strong>深圳大学</strong><span>粤海校区</span></div>
+ <nav class="glass"><button id="air" class="active" data-icon="air">鸟瞰</button><button id="walk" data-icon="walk">步行</button><button id="tour" data-icon="play" title="自动云游 (V)">云游</button></nav>
+ <div class="tools glass"><button id="labels" data-icon="pin" title="地标名称 (L)" aria-label="地标名称"></button><button id="light" data-icon="sun" title="切换光照 (T)" aria-label="切换光照"></button><button id="quiet" data-icon="hide" title="沉浸模式 (I)" aria-label="沉浸模式"></button><button id="help" data-icon="help" title="操作与资料" aria-label="操作与资料"></button><button id="full" data-icon="full" title="全屏 (F)" aria-label="全屏"></button></div>
+</header>
+<aside>
+<button id="compass" class="glass" title="朝北" aria-label="朝北"><svg width="46" height="46" viewBox="-24 -24 48 48"><g id="needle"><text y="-13" font-weight="700" text-anchor="middle" font-size="9" fill="#8a2345">N</text><path d="M0 -11 L6 5 L0 2 L-6 5Z" fill="#9b2549"/><path d="M0 17L6 5 0 2 -6 5Z" fill="#849092"/></g></svg></button>
+<div class="glass zoom"><button id="plus" data-icon="plus" title="拉近" aria-label="拉近"></button><button id="minus" data-icon="minus" title="拉远" aria-label="拉远"></button><button id="fit" data-icon="fit" title="全校鸟瞰 (H)" aria-label="全校鸟瞰"></button></div>
+<button id="ambient" class="glass" data-icon="muted" aria-label="打开环境音" title="打开环境音 (B)" aria-pressed="false"></button>
+</aside>
+<div id="card" class="glass">
+ <div class="row"><button id="choose" data-icon="list">校园地标</button><div class="grow"></div><button id="prev" data-icon="left" title="上一处" aria-label="上一处"></button><button id="next" data-icon="right" title="下一处" aria-label="下一处"></button></div>
+ <div class="row title"><div class="grow"><h1 id="name">西门 · 立德门</h1><small id="sub">南海大道</small></div><button class="accent" id="go" data-icon="walk">在此步行</button></div>
+</div>
+<div id="guide" class="glass" hidden>
+ <div class="row"><b class="grow">选择目的地</b><button id="closeList" data-icon="close" aria-label="关闭"></button></div>
+ <input type="search" autocomplete="off" id="search" placeholder="搜索地标、教学楼或宿舍" aria-label="搜索地点">
+ <div id="results"></div>
+</div>
+<div id="map" class="glass"><canvas id="atlas" width="560" height="560" aria-label="校园小地图"></canvas>
+<button id="expand" data-icon="expand" title="展开地图 (M)" aria-label="展开地图"></button><span>北 ↑</span><div id="mapHint">点击地图前往</div></div>
+<div id="hint"></div><div id="toast" role="status"></div><div id="reticle"></div>
+<div id="joy"><span></span></div><button id="sprint" class="glass" data-icon="speed" aria-label="切换快走"></button>
+<a class="credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap 贡献者</a>
+<button id="restore" class="glass" hidden data-icon="show" aria-label="恢复界面" title="恢复界面 (I)"></button>
+<div id="theatre" hidden>
+ <button id="tourExit" class="glass" data-icon="close">退出云游</button>
+ <div class="filmText"><strong id="tourSpot"></strong><span id="tourSub"></span></div>
+ <div class="filmTools">
+ <input id="playhead" type="range" min="0" max="644" step=".02" value="0" aria-label="云游进度">
+ <div class="row">
+ <button id="tourPrev" data-icon="left" aria-label="上一段"></button>
+ <button id="pauseTour" data-icon="pause" aria-label="暂停播放"></button>
+ <button id="tourNext" data-icon="right" aria-label="下一段"></button>
+ <span id="elapsed">0:00</span><span class="duration"> / 10:44</span>
+ <div class="grow"></div>
+ <button id="tourSound" data-icon="muted" aria-label="打开配乐" title="开关配乐"></button>
+ <button id="tourEnter" data-icon="walk">在此步行</button>
+ </div>
+ </div>
+</div>
+<dialog id="info">
+<div class="row"><h2 class="grow">荔园漫游</h2><button id="dismiss" data-icon="close" aria-label="关闭"></button></div>
+<p>深圳大学 · 粤海校区　非官方户外三维漫游</p><p><a class="cine-link" href="watch.html">看 32 秒地图和步行演示 ↗</a></p>
+<h3>鸟瞰</h3><p>拖动旋转，滚轮或双指缩放，右键或按住 Shift 拖动平移。点击名称定位，双击地面直接进入步行。</p>
+<h3>步行</h3><p>按 W A S D 或方向键移动，拖动环顾，按 Shift 快走。滚轮或双指缩放视野，按 0 恢复。鼠标双击前方地面可自动走过去，按移动键或 Esc 停下。也可点「步行导航」选择目的地，点「校园地标」直接到达。触屏用左侧摇杆移动，右侧滑动转头。点右侧扬声器开启脚步、风声、鸟鸣和近水声，默认静音。</p>
+<h3>自动云游</h3><p>在「云游」里，从西门出发，经过天人广场、图书馆，走到文山湖。全程 10 分 44 秒。扬声器可打开声音，点画面可暂停。拖动进度条或用左右方向键跳转，点「在此步行」接着自己走。退出云游会回到原位。</p><h3>快捷操作</h3><p>空格切换视角　H 全校　M 地图　L 地标<br>T 切换光照　P 行人　F 全屏　Esc 返回<br>B 步行环境音　I 沉浸模式　V 自动云游　G 切换画质</p>
+<hr><p class="notes">据 <a target="_blank" rel="noopener" href="https://www.szu.edu.cn/info/1007/1221.htm">深圳大学校园地图</a>、<a target="_blank" rel="noopener" href="https://www.szu.edu.cn/xxgk/xyfg/xyfg.htm">校园风光</a>、<a target="_blank" rel="noopener" href="https://hqb.szu.edu.cn/info/1028/2041.htm">后勤实景记录</a> 和 <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap 贡献者（ODbL）</a> 建模。楼高、立面、地形与植被为近似表现。校外楼群为远景，不含室内。仅用于虚拟漫游。</p><p class="notes">材质与天空来自 <a href="https://polyhaven.com/license" target="_blank" rel="noopener">Poly Haven · CC0</a>。配乐《湖风》使用 Alexander Holm 的 <a href="https://archive.org/details/SalamanderGrandPianoV3" target="_blank" rel="noopener">Salamander Grand Piano V3</a> 单音采样，经变调及混音，遵循 <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>。</p>
+</dialog>
+<div id="load"><div>深圳大学<span>粤海校区</span></div><i></i><small>正在构建三维校园</small></div>
+<script>
+window.campusFallback=function(){
+ const load=document.getElementById('load');
+ if(window.ready||load.dataset.failed)return;
+ load.dataset.failed='1';load.style.display='grid';
+ load.querySelector('i').style.visibility='hidden';
+ load.querySelector('small').textContent='无法加载三维校园。请用支持 WebGL 的浏览器重新打开。';
+ let links=document.createElement('nav');links.className='retry';
+ links.innerHTML='<a href="" onclick="location.reload();return false">重新加载</a><a href="watch.html">看云游短片</a><a href="media/overview.jpg">看全景图</a>';
+ load.append(links)
+};
+window.addEventListener('error',e=>{if(!window.ready&&(e instanceof ErrorEvent||e.target?.tagName==='SCRIPT'))window.campusFallback()},true);
+document.getElementById('view').addEventListener('webglcontextlost',e=>{e.preventDefault();window.ready=false;window.campusFallback()});
+</script>
+<script defer src="js/three.min.js"></script>
+<script defer src="js/config.js"></script>
+<script defer src="js/route.js"></script>
+<script defer src="js/compiled.js"></script>
+<script defer src="js/world.js"></script>
+<script defer src="js/surfaces.js"></script>
+<script defer src="js/architecture.js"></script>
+<script defer src="js/landmarks.js"></script>
+<script defer src="js/landscape.js"></script>
+<script defer src="js/plants.js"></script>
+<script defer src="js/nav.js"></script>
+<script defer src="js/render.js"></script>
+<script defer src="js/optics.js"></script>
+<script defer src="js/enhance.js"></script>
+<script defer src="js/life.js"></script>
+<script defer src="js/sites.js"></script>
+<script defer src="js/avenues.js"></script>
+<script defer src="js/horizon.js"></script>
+<script defer src="js/people.js"></script>
+<script defer src="js/map-trees.js"></script>
+<script defer src="js/promenade.js"></script>
+<script defer src="js/fountain.js"></script>
+<script defer src="js/lake.js"></script>
+<script defer src="js/map.js"></script>
+<script defer src="js/ui.js"></script>
+<script defer src="js/ambient.js"></script>
+<script defer src="js/tour.js"></script>
+<script defer src="js/chapters.js"></script>
+<script defer src="js/controls.js"></script>
+</body></html>

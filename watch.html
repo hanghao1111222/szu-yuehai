@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3f3ed">
+<meta name="description" content="用半分钟，从深圳大学粤海校区的立体地图走进西门，经过天人广场和图书馆，抵达文山湖。">
+<meta property="og:title" content="这张深大地图，能走进去">
+<meta property="og:image" content="https://hanghao1111222.github.io/szu-yuehai/media/preview.jpg">
+<title>从西门到文山湖 · 荔园漫游</title>
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}
+body{background:#f3f3ed;color:#1e312f;font:15px/1.5 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0}
+main{width:min(1110px,calc(100% - 42px));margin:auto;padding-top:max(20px,env(safe-area-inset-top));padding-bottom:calc(26px + env(safe-area-inset-bottom))}
+header,.logo,.buttons,footer,.to-map{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:16px}header{margin-bottom:19px}
+.logo{gap:11px;color:#842140;text-decoration:none}.logo img{display:block;width:40px}
+.logo b{font:700 24px/1 "Songti SC",STSong,serif;letter-spacing:.04em}
+.logo small{font-weight:650;letter-spacing:.08em;color:#22312e;border-left:1px solid #a9b0a4;padding-left:12px}
+.to-map{gap:8px;background:#8a2548;border-radius:12px;font-weight:600;color:white;text-decoration:none;padding:11px 19px}
+.to-map:hover{background:#701835}
+.to-map svg{width:20px;height:20px}
+video{display:block;width:100%;max-height:76vh;max-height:76dvh;background:#142121;object-fit:contain;box-shadow:0 12px 32px #192b2b18;border-radius:19px;aspect-ratio:16/9}
+footer{margin:21px 0 19px}
+h1{margin:0;font-family:"Songti SC","STSong","Noto Serif SC",serif;letter-spacing:.02em;font-size:clamp(23px,3.1vw,32px)}
+footer p{font-size:14px;color:#435451;margin:6px 0 0}
+.buttons{background:#fffef9;border-radius:13px;box-shadow:0 2px 9px #23382114;padding:4px}
+button{font:620 14px system-ui;cursor:pointer;color:#28413e;background:transparent;border:none;border-radius:10px;padding:8px 17px;white-space:nowrap}
+button[aria-pressed=true]{background:#f5e6ea;color:#842140}
+details{border-top:1px solid #17262020;color:#4f605b;padding:15px 0 4px;font-size:12px;line-height:1.8}summary{cursor:pointer}
+details a,.download{color:#832545}
+.download{text-decoration:none}
+@media(orientation:portrait){
+ main{max-width:680px}
+ video{aspect-ratio:9/16;max-height:73dvh;border-radius:14px}
+ video.wide{aspect-ratio:16/9}
+}
+@media(max-width:570px){
+ main{width:calc(100% - 30px);padding-top:max(13px,env(safe-area-inset-top))}
+ .logo img{width:33px}.logo b{font-size:19px}.logo small{display:none}
+ .to-map{font-size:13px;padding:9px 12px}header{margin-bottom:13px}
+ footer{margin:17px 0}footer p{font-size:12px}
+ button{font-size:12px;padding:7px 9px}
+ h1{font-size:20px}footer{flex-wrap:wrap;gap:11px}
+}
+@media(max-height:495px){header{margin-bottom:10px}main{padding-top:8px}video{max-height:calc(100dvh - 77px)}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a class="logo" href="./"><img src="media/icon.svg" alt=""><b>深圳大学</b><small>粤海校区</small></a>
+<a class="to-map" href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 2 8.5 12 14l10-5.5Z M2 12.5l10 5.5 10-5.5M2 16.5 12 22l10-5.5"/></svg>打开 3D 地图</a>
+</header>
+<video id="film" playsinline controls preload="metadata" poster="media/preview.jpg" aria-label="从深圳大学西门经天人广场与图书馆到文山湖的虚拟漫游短片"></video>
+<noscript><a class="download" href="media/map-h.mp4">播放横屏短片</a>　<a class="download" href="media/map-v.mp4">播放竖屏短片</a></noscript>
+<footer>
+<div><h1>从西门到文山湖</h1><p>西门　·　天人广场　·　图书馆　·　文山湖</p></div>
+<div class="buttons" role="group" aria-label="视频画幅"><button id="h">横屏</button><button id="v">竖屏</button></div>
+</footer>
+<details><summary>非官方三维模拟　·　地图、影像及声音来源</summary>
+<p>开头使用卫星合成影像，之后为三维模型演示。视频经过剪辑。进入<a href="./#tour">连续云游</a>可跟随完整路线，随时切换为自己走。</p>
+<p>地图 <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap 贡献者</a>，材质 <a href="https://polyhaven.com/license">Poly Haven · CC0</a>。钢琴采样来自 Alexander Holm 的 <a href="https://archive.org/details/SalamanderGrandPianoV3">Salamander Grand Piano V3</a>，经剪裁、变调和混音，遵循 <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>。</p>
+<p>卫星影像经裁切、调色及投影转换。<a href="https://esa-worldcover.org/en/data-access">© ESA WorldCover project 2021</a> / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+</details>
+</main>
+<script>
+const player=document.getElementById('film');
+function choose(frame){
+ if(player.dataset.layout===frame)return;
+ const pos=player.currentTime||0,resume=!player.paused&&!player.ended;
+ player.pause();player.classList.toggle('wide',frame==='h');
+ player.poster='media/'+(frame==='v'?'portrait':'preview')+'.jpg';
+ player.src='media/map-'+frame+'.mp4';player.dataset.layout=frame;
+ if(pos>.05)player.currentTime=pos;
+ if(resume)player.play().catch(()=>{});
+ document.querySelectorAll('.buttons button').forEach(b=>b.setAttribute('aria-pressed',String(b.id===frame)))
+}
+document.querySelectorAll('.buttons button').forEach(b=>b.addEventListener('click',()=>choose(b.id)));
+choose(location.hash==='#v'||(location.hash!=='#h'&&innerWidth<innerHeight)?'v':'h')
+</script>
+</body></html>
