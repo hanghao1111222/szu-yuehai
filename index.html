@@ -8,9 +8,36 @@
 <meta property="og:title" content="荔园漫游 · 深圳大学粤海校区 3D 地图">
 <meta property="og:description" content="这张深大地图，可以走进去。从西门出发，沿着树荫走到文山湖。">
 <meta property="og:image" content="https://hanghao1111222.github.io/szu-yuehai/media/preview.jpg">
+<meta property="og:url" content="https://hanghao1111222.github.io/szu-yuehai/">
+<meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="media/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="preload" as="image" href="textures/acacia.webp" type="image/webp">
+<link rel="preload" as="image" href="textures/bark.webp" type="image/webp">
+<link rel="preload" as="image" href="textures/barkN.webp" type="image/webp">
+<link rel="preload" as="image" href="textures/cloud.webp" type="image/webp">
+<link rel="preload" as="image" href="textures/fern.webp" type="image/webp">
+<link rel="preload" as="image" href="textures/grass.webp" type="image/webp">
+<link rel="preload" as="image" href="textures/grassN.webp" type="image/webp">
+<link rel="preload" as="image" href="textures/grit.webp" type="image/webp">
+<link rel="preload" as="image" href="textures/leavesA.webp" type="image/webp">
+<link rel="preload" as="image" href="textures/leavesB.webp" type="image/webp">
+<link rel="preload" as="image" href="textures/palm.webp" type="image/webp">
+<link rel="preload" as="image" href="textures/petals.webp" type="image/webp">
+<link rel="preload" as="image" href="textures/road.webp" type="image/webp">
+<link rel="preload" as="image" href="textures/roadN.webp" type="image/webp">
+<link rel="preload" as="image" href="textures/rock.webp" type="image/webp">
+<link rel="preload" as="image" href="textures/shrubs.webp" type="image/webp">
+<link rel="preload" as="image" href="textures/stonewall.webp" type="image/webp">
+<link rel="preload" as="image" href="textures/stucco.webp" type="image/webp">
+<link rel="preload" as="image" href="textures/tile.webp" type="image/webp">
+<link rel="preload" as="image" href="textures/tileN.webp" type="image/webp">
+<link rel="preload" as="image" href="textures/timber.webp" type="image/webp">
+<link rel="preload" as="image" href="textures/tuft.webp" type="image/webp">
+<link rel="preload" href="js/three.min.js" as="script">
+<link rel="preload" href="js/compiled.js" as="script">
+
 <body>
 <noscript><style>#load{display:none!important}header,aside,#tags,#card,#map,#hint,#view{display:none!important}</style><a href="media/overview.jpg">查看校园全景图</a>　请使用允许 JavaScript 并支持 WebGL 的浏览器打开校园地图。</noscript>
 <canvas id="view" tabindex="0" aria-label="深圳大学粤海校区三维校园"></canvas>
@@ -64,17 +91,21 @@
 <h3>自动云游</h3><p>在「云游」里，从西门出发，经过天人广场、图书馆，走到文山湖。全程 10 分 44 秒。扬声器可打开声音，点画面可暂停。拖动进度条或用左右方向键跳转，点「在此步行」接着自己走。退出云游会回到原位。</p><h3>快捷操作</h3><p>空格切换视角　H 全校　M 地图　L 地标<br>T 切换光照　P 行人　F 全屏　Esc 返回<br>B 步行环境音　I 沉浸模式　V 自动云游　G 切换画质</p>
 <hr><p class="notes">据 <a target="_blank" rel="noopener" href="https://www.szu.edu.cn/info/1007/1221.htm">深圳大学校园地图</a>、<a target="_blank" rel="noopener" href="https://www.szu.edu.cn/xxgk/xyfg/xyfg.htm">校园风光</a>、<a target="_blank" rel="noopener" href="https://hqb.szu.edu.cn/info/1028/2041.htm">后勤实景记录</a> 和 <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">© OpenStreetMap 贡献者（ODbL）</a> 建模。楼高、立面、地形与植被为近似表现。校外楼群为远景，不含室内。仅用于虚拟漫游。</p><p class="notes">材质与天空来自 <a href="https://polyhaven.com/license" target="_blank" rel="noopener">Poly Haven · CC0</a>。配乐《湖风》使用 Alexander Holm 的 <a href="https://archive.org/details/SalamanderGrandPianoV3" target="_blank" rel="noopener">Salamander Grand Piano V3</a> 单音采样，经变调及混音，遵循 <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>。</p>
 </dialog>
-<div id="load"><div>深圳大学<span>粤海校区</span></div><i></i><small>正在构建三维校园</small></div>
+<div id="load" role="status" aria-live="polite">
+ <picture><source media="(orientation: portrait)" srcset="media/loading-tall.webp"><img width="1130" height="624" src="media/loading-wide.webp" fetchpriority="high" alt="深圳大学粤海校区虚拟鸟瞰"></picture>
+ <section class="opening"><div><b>深圳大学</b><span>粤海校区</span></div><i></i><small>正在打开 3D 校园</small></section>
+ <a class="map-rights" href="https://www.openstreetmap.org/copyright" rel="noopener">© OpenStreetMap 贡献者</a>
+</div>
 <script>
 window.campusFallback=function(){
  const load=document.getElementById('load');
  if(window.ready||load.dataset.failed)return;
- load.dataset.failed='1';load.style.display='grid';
+ load.dataset.failed='1';load.style.display='flex';
  load.querySelector('i').style.visibility='hidden';
  load.querySelector('small').textContent='无法加载三维校园。请用支持 WebGL 的浏览器重新打开。';
  let links=document.createElement('nav');links.className='retry';
  links.innerHTML='<a href="" onclick="location.reload();return false">重新加载</a><a href="watch.html">看云游短片</a><a href="media/overview.jpg">看全景图</a>';
- load.append(links)
+ load.querySelector(".opening").append(links)
 };
 window.addEventListener('error',e=>{if(!window.ready&&(e instanceof ErrorEvent||e.target?.tagName==='SCRIPT'))window.campusFallback()},true);
 document.getElementById('view').addEventListener('webglcontextlost',e=>{e.preventDefault();window.ready=false;window.campusFallback()});
@@ -88,7 +119,7 @@ document.getElementById('view').addEventListener('webglcontextlost',e=>{e.preven
 <script defer src="js/architecture.js"></script>
 <script defer src="js/landmarks.js"></script>
 <script defer src="js/landscape.js"></script>
-<script defer src="js/plants.js"></script>
+<script defer src="js/plants.js?v=2"></script>
 <script defer src="js/nav.js"></script>
 <script defer src="js/render.js"></script>
 <script defer src="js/optics.js"></script>

@@ -170,7 +170,7 @@ function plantCampusTrees(){
    let title=['','大王椰子','花树','常绿乔木'][i]||'荔林 '+i;
    let start=model.children.length;
    instances(title,a,()=>treeTemplate(i,near),(d,x,z,r,h,angle)=>{
-    d.position.set(x,elevation(x,z),z);d.rotation.y=angle;d.scale.set(r,h,r)
+    d.position.set(x,elevation(x,z),z);d.rotation.y=angle;d.scale.set(r,h*(hypot(x+621,z+102.3)<.08?1.54:1),r)
    });
    let group=model.children.slice(start);
    if(!exportMode)vegetationSets.push({near,group,src:group[0].instanceMatrix.array.slice()})
